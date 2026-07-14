@@ -1,0 +1,33 @@
+{% extends 'core_assets/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white"><h5 class="mb-0">🖥️ Track Individual Device (Serialized)</h5></div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3"><label class="form-label fw-bold">Category</label>{{ form.category }}</div>
+                        <div class="col-md-6 mb-3"><label class="form-label fw-bold">Brand</label>{{ form.brand }}</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3"><label class="form-label fw-bold">Model Designation</label>{{ form.model_name }}</div>
+                        <div class="col-md-6 mb-3"><label class="form-label fw-bold">Serial Number</label>{{ form.serial_number }}</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3"><label class="form-label fw-bold">Internal Asset Tag</label>{{ form.asset_tag }}</div>
+                        <div class="col-md-6 mb-3"><label class="form-label fw-bold">Initial System Status</label>{{ form.status }}</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3"><label class="form-label fw-bold">Sub-Location Assignment</label>{{ form.current_location }}</div>
+                        <div class="col-md-6 mb-3"><label class="form-label fw-bold">Personnel Custodian</label>{{ form.assigned_staff }}</div>
+                    </div>
+                    <div class="mb-3"><label class="form-label fw-bold">Technical Specifications</label>{{ form.specifications }}</div>
+                    <button type="submit" class="btn btn-primary w-100">Register Serialized Device</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

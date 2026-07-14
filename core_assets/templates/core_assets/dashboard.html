@@ -1,0 +1,128 @@
+<!-- core_assets/templates/core_assets/dashboard.html -->
+{% extends 'core_assets/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold text-dark m-0">System Summary Console</h4>
+    <span class="badge bg-white text-dark shadow-sm px-3 py-2 border rounded-pill text-muted font-monospace small">Data Update: Live</span>
+</div>
+
+<!-- TOP ANALYTICS BLOCKS -->
+<div class="row g-3 mb-4">
+    <!-- Card 1: Total Fixed Assets -->
+    <div class="col-md-3">
+        <div class="kpi-card d-flex align-items-center justify-content-between">
+            <div>
+                <div class="text-muted small fw-medium mb-1">Total Fixed Assets</div>
+                <h3 class="fw-bold m-0 text-dark">{{ total_assets }}</h3>
+            </div>
+            <div class="kpi-icon bg-primary-subtle text-primary"><i class="bi bi-pc-display"></i></div>
+        </div>
+    </div>
+
+    <!-- Card 2: Total IT Costs Summary Card -->
+    <div class="col-md-3">
+        <div class="kpi-card d-flex align-items-center justify-content-between">
+            <div>
+                <div class="text-muted small fw-medium mb-1">Total IT Costs</div>
+                <h3 class="fw-bold m-0 text-dark">${{ total_cost|floatformat:2 }}</h3>
+            </div>
+            <div class="kpi-icon text-success" style="background-color: #d1e7dd; color: #0f5132;"><i class="bi bi-currency-exchange"></i></div>
+        </div>
+    </div>
+
+    <!-- Card 3: Total Plant Staff -->
+    <div class="col-md-3">
+        <div class="kpi-card d-flex align-items-center justify-content-between">
+            <div>
+                <div class="text-muted small fw-medium mb-1">Total Plant Staff</div>
+                <h3 class="fw-bold m-0 text-dark">{{ total_staff }}</h3>
+            </div>
+            <div class="kpi-icon bg-success-subtle text-success"><i class="bi bi-person-badge"></i></div>
+        </div>
+    </div>
+
+    <!-- Card 4: Low Stock Alerts -->
+    <div class="col-md-3">
+        <div class="kpi-card d-flex align-items-center justify-content-between">
+            <div>
+                <div class="text-muted small fw-medium mb-1">Low Stock Alerts</div>
+                <h3 class="fw-bold m-0 text-danger">{{ low_stock_items.count }}</h3>
+            </div>
+            <div class="kpi-icon bg-danger-subtle text-danger"><i class="bi bi-exclamation-triangle"></i></div>
+        </div>
+    </div>
+</div>
+
+<!-- ANALYTICS PLOTS GRAPHICS LINE -->
+<div class="row g-4 mb-4">
+    <div class="col-md-8">
+        <div class="card-custom h-100">
+            <h6 class="fw-bold text-dark mb-3">Plant Infrastructure Allocations</h6>
+            <div style="height: 240px; position: relative;">
+                <canvas id="allocationChart"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card-custom h-100">
+            <h6 class="fw-bold text-dark mb-3">Low Consumables Status</h6>
+            {% if low_stock_items %}
+                <div class="list-group list-group-flush">
+                    {% for item in low_stock_items %}
+                    <div class="list-group-item px-0 py-2 border-0 d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="fw-semibold small text-dark">{{ item.name }}</div>
+                            <div class="text-muted small" style="font-size: 11px;">{{ item.location }}</div>
+                        </div>
+                        <span class="badge bg-danger-subtle text-danger rounded-pill fw-bold">{{ item.quantity_in_stock }} left</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-5 text-muted">
+                    <i class="bi bi-check-circle-fill text-success fs-2 mb-2 d-block"></i>
+                    <span class="small">Stocks values healthy</span>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // 1. Safely assign the Django variable to a clean JS constant
+    // This removes the syntax conflict and makes VS Code happy!
+    const totalAssetsCount = Number("{{ total_assets|default:0 }}") || 70;
+
+    const ctx = document.getElementById('allocationChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+            datasets: [{
+                label: 'Tracked Assets Deployment Curve',
+                data: [12, 19, 27, 32, 45, 58, totalAssetsCount],
+                borderColor: '#4f46e5',
+                backgroundColor: 'rgba(79, 70, 229, 0.05)',
+                fill: true,
+                tension: 0.4,
+                borderWidth: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { 
+                legend: { display: false } 
+            },
+            scales: { 
+                y: { grid: { display: false } }, 
+                x: { grid: { display: false } } 
+            }
+        }
+    });
+</script>
+{% endblock %}

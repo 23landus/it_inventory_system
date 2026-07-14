@@ -1,0 +1,56 @@
+<!-- core_assets/templates/core_assets/add_staff.html -->
+{% extends 'core_assets/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">👥 Register Staff Member or Machine Operator</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small">
+                    Adding staff here allows you to assign specific laptops, rugged handheld field phones, or C-Smart AI machines directly to their custody.
+                </p>
+                <hr>
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">First Name</label>
+                            {{ form.first_name }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Last Name</label>
+                            {{ form.last_name }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email Address</label>
+                        {{ form.email }}
+                        <div class="form-text">Optional for plant operators, required for office staff.</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Operational Role</label>
+                            {{ form.role }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Primary Branch Assigned</label>
+                            {{ form.primary_location }}
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-dark w-100 p-2">Save Staff Record</button>
+                        <a href="{% url 'dashboard' %}" class="btn btn-link w-100 text-muted mt-2">Cancel and Return</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+<!-- core_assets/templates/core_assets/add_mobile.html -->
+{% extends 'core_assets/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card card-custom">
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <i class="bi bi-phone-fill text-info fs-3"></i>
+                <h4 class="fw-bold text-dark m-0">Register Field Phone / Operator Tablet</h4>
+            </div>
+            <p class="text-muted small">Log details for mobile devices used by field representatives and machinery operators.</p>
+            <hr>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6 mb-3"><label class="form-label fw-semibold">Device Name Model</label>{{ form.device_name }}</div>
+                    <div class="col-md-6 mb-3"><label class="form-label fw-semibold">Brand Manufacturer</label>{{ form.brand }}</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3"><label class="form-label fw-semibold">IMEI Number</label>{{ form.imei_number }}</div>
+                    <div class="col-md-6 mb-3"><label class="form-label fw-semibold">SIM Phone Number</label>{{ form.sim_phone_number }}</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3"><label class="form-label fw-semibold">Current Physical Location</label>{{ form.current_location }}</div>
+                    <div class="col-md-6 mb-3"><label class="form-label fw-semibold">Operational Custodian (Staff)</label>{{ form.assigned_staff }}</div>
+                </div>
+                <div class="mb-3"><label class="form-label fw-semibold">Device Status</label>{{ form.status }}</div>
+                <div class="mb-3"><label class="form-label fw-semibold">Technical Specifications</label>{{ form.specifications }}</div>
+                
+                <button type="submit" class="btn btn-info text-white w-100 fw-bold p-2 mt-2">Log Mobile Asset</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

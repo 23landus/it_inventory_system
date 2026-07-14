@@ -1,0 +1,37 @@
+<!-- core_assets/templates/core_assets/add_expense.html -->
+{% extends 'core_assets/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card card-custom">
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <i class="bi bi-wallet2 text-warning fs-3"></i>
+                <h4 class="fw-bold text-dark m-0">Log IT Expense / Subscription</h4>
+            </div>
+            <p class="text-muted small">Track subscriptions, repairs, maintenance workflows, and data bandwidth bills across the infrastructure.</p>
+            <hr>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-3"><label class="form-label fw-semibold">Expense Title / Item</label>{{ form.title }}</div>
+                <div class="row">
+                    <div class="col-md-6 mb-3"><label class="form-label fw-semibold">Classification Type</label>{{ form.expense_type }}</div>
+                    <div class="col-md-6 mb-3"><label class="form-label fw-semibold">Billing Frequency</label>{{ form.billing_cycle }}</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3"><label class="form-label fw-semibold">Financial Cost</label>{{ form.amount }}</div>
+                    <div class="col-md-6 mb-3"><label class="form-label fw-semibold">Date Paid / Processed</label>{{ form.date_incurred }}</div>
+                </div>
+                <div class="mb-3"><label class="form-label fw-semibold">Next Renewal Alert Date</label>{{ form.renewal_date }}<div class="form-text text-muted">Leave blank for one-off hardware repairs.</div></div>
+                <div class="row">
+                    <div class="col-md-6 mb-3"><label class="form-label fw-semibold">Linked Office Device (If hardware repair)</label>{{ form.linked_asset }}</div>
+                    <div class="col-md-6 mb-3"><label class="form-label fw-semibold">Linked Mobile Device (If operator bundle)</label>{{ form.linked_mobile }}</div>
+                </div>
+                <div class="mb-3"><label class="form-label fw-semibold">Additional Details / Vendor Specs</label>{{ form.description }}</div>
+                
+                <button type="submit" class="btn btn-warning text-dark w-100 fw-bold p-2 mt-2">Log Expense Entry</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

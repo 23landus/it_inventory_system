@@ -1,0 +1,25 @@
+{% extends 'core_assets/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white"><h5 class="mb-0">📦 Add Bulk Supply / Consumable Stock</h5></div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3"><label class="form-label fw-bold">Item Identifier Name</label>{{ form.name }}</div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3"><label class="form-label fw-bold">Category Group</label>{{ form.category }}</div>
+                        <div class="col-md-6 mb-3"><label class="form-label fw-bold">Storage Sub-Location</label>{{ form.location }}</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3"><label class="form-label fw-bold">Current Quantity Stored</label>{{ form.quantity_in_stock }}</div>
+                        <div class="col-md-6 mb-3"><label class="form-label fw-bold">Minimum Stock Warning Level</label>{{ form.min_stock_threshold }}</div>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Log Bulk Stock Batch</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

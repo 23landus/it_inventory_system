@@ -1,0 +1,65 @@
+<!-- core_assets/templates/core_assets/add_location.html -->
+{% extends 'core_assets/base.html' %}
+
+{% block content %}
+<div class="row">
+    <!-- Add Main Branch Card -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white"><h5>Add New Main Branch</h5></div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ main_form.as_p }}
+                    <button type="submit" name="submit_main" class="btn btn-primary w-100">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Sub-Location Card -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white"><h5>Add New Sub-Location / Room</h5></div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ sub_form.as_p }}
+                    <button type="submit" name="submit_sub" class="btn btn-success w-100">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Displaying Current Hierarchy Table -->
+<div class="card shadow-sm mt-2">
+    <div class="card-header bg-secondary text-white"><h5>Current Plant Hierarchy Mapping</h5></div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Main Branch</th>
+                        <th>Assigned Sub-locations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for branch in all_main_locations %}
+                    <tr>
+                        <td><strong>{{ branch.name }}</strong></td>
+                        <td>
+                            {% for sub in branch.sub_locations.all %}
+                                <span class="badge bg-light text-dark border p-2 m-1">{{ sub.name }}</span>
+                            {% empty %}
+                                <span class="text-muted small">No sub-locations configured yet</span>
+                            {% endfor %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
